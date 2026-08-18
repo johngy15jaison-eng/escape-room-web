@@ -1,48 +1,158 @@
-<script>
-    const correctCode = "4040";
-    let enteredCode = "";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    const display = document.getElementById("display");
-    const status = document.getElementById("status");
+    <title>CYBER ESCAPE: NEON DUNGEON</title>
 
-    const keys = document.querySelectorAll(".key");
-    const clearButton = document.getElementById("clear");
-    const enterButton = document.getElementById("enter");
+    <script src="https://cdn.tailwindcss.com"></script>
 
-    function updateDisplay() {
-        display.textContent =
-            enteredCode.padEnd(4, "_");
-    }
-
-    keys.forEach(function(key) {
-        key.addEventListener("click", function() {
-            if (enteredCode.length < 4) {
-                enteredCode += key.textContent.trim();
-                updateDisplay();
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            green: "#00ff9d",
+                            blue: "#00e5ff",
+                            dark: "#050816"
+                        }
+                    }
+                }
             }
-        });
-    });
-
-    clearButton.addEventListener("click", function() {
-        enteredCode = "";
-        updateDisplay();
-
-        status.textContent = "🔒 DOOR LOCKED";
-        status.className =
-            "mt-6 text-center rounded-xl border border-yellow-500/50 bg-yellow-500/10 text-yellow-300 p-4";
-    });
-
-    enterButton.addEventListener("click", function() {
-        if (enteredCode === correctCode) {
-            status.textContent = "🔓 ACCESS GRANTED - DOOR UNLOCKED!";
-            status.className =
-                "mt-6 text-center rounded-xl border border-green-500 bg-green-500/10 text-green-400 p-4";
-        } else {
-            status.textContent = "❌ INVALID PASSCODE - ACCESS DENIED";
-            status.className =
-                "mt-6 text-center rounded-xl border border-red-500 bg-red-500/10 text-red-400 p-4";
         }
-    });
+    </script>
+</head>
 
-    updateDisplay();
-</script>
+<body class="min-h-screen bg-cyber-dark text-white flex items-center justify-center p-6">
+
+    <main class="w-full max-w-md">
+
+        <section class="bg-slate-900 border border-cyber-green rounded-2xl p-6">
+
+            <div class="text-center mb-8">
+                <p class="text-cyber-blue text-sm tracking-widest mb-2">
+                    SECURITY SYSTEM
+                </p>
+
+                <h1 id="title"
+                    class="text-3xl font-black text-cyber-green">
+                    CYBER ESCAPE: NEON DUNGEON
+                </h1>
+
+                <p class="text-gray-400 mt-3">
+                    Enter the 4-digit security passcode to escape.
+                </p>
+            </div>
+
+            <div class="mb-6">
+                <div class="text-xs text-gray-400 mb-2">
+                    SECURITY CODE
+                </div>
+
+                <div id="display"
+                     class="h-16 flex items-center justify-center
+                            bg-black border border-cyber-blue rounded-xl
+                            text-3xl font-mono tracking-widest
+                            text-cyber-blue">
+                    ____
+                </div>
+            </div>
+
+            <div id="keypad" class="grid grid-cols-3 gap-3">
+
+                <button class="key bg-slate-800 border border-slate-600 rounded-xl py-4 text-xl">1</button>
+                <button class="key bg-slate-800 border border-slate-600 rounded-xl py-4 text-xl">2</button>
+                <button class="key bg-slate-800 border border-slate-600 rounded-xl py-4 text-xl">3</button>
+
+                <button class="key bg-slate-800 border border-slate-600 rounded-xl py-4 text-xl">4</button>
+                <button class="key bg-slate-800 border border-slate-600 rounded-xl py-4 text-xl">5</button>
+                <button class="key bg-slate-800 border border-slate-600 rounded-xl py-4 text-xl">6</button>
+
+                <button class="key bg-slate-800 border border-slate-600 rounded-xl py-4 text-xl">7</button>
+                <button class="key bg-slate-800 border border-slate-600 rounded-xl py-4 text-xl">8</button>
+                <button class="key bg-slate-800 border border-slate-600 rounded-xl py-4 text-xl">9</button>
+
+                <button id="clear"
+                        class="bg-red-700 text-white rounded-xl py-4 font-bold">
+                    CLR
+                </button>
+
+                <button class="key bg-slate-800 border border-slate-600 rounded-xl py-4 text-xl">0</button>
+
+                <button id="enter"
+                        class="bg-cyber-green text-black rounded-xl py-4 font-bold">
+                    ENT
+                </button>
+
+            </div>
+
+            <div id="status"
+                 class="mt-6 text-center rounded-xl border
+                        border-yellow-500 bg-yellow-500/10
+                        text-yellow-300 p-4">
+                🔒 DOOR LOCKED
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        const correctCode = "4040";
+        let enteredCode = "";
+
+        const display = document.getElementById("display");
+        const status = document.getElementById("status");
+
+        const keys = document.querySelectorAll(".key");
+        const clearButton = document.getElementById("clear");
+        const enterButton = document.getElementById("enter");
+
+        function updateDisplay() {
+            display.textContent = enteredCode.padEnd(4, "_");
+        }
+
+        keys.forEach(function(key) {
+            key.addEventListener("click", function() {
+
+                if (enteredCode.length < 4) {
+                    enteredCode += key.textContent.trim();
+                    updateDisplay();
+                }
+
+            });
+        });
+
+        clearButton.addEventListener("click", function() {
+
+            enteredCode = "";
+
+            updateDisplay();
+
+            status.textContent = "🔒 DOOR LOCKED";
+
+        });
+
+        enterButton.addEventListener("click", function() {
+
+            if (enteredCode === correctCode) {
+
+                status.textContent =
+                    "🔓 ACCESS GRANTED - DOOR UNLOCKED!";
+
+            } else {
+
+                status.textContent =
+                    "❌ INVALID PASSCODE - ACCESS DENIED";
+
+            }
+
+        });
+
+        updateDisplay();
+    </script>
+
+</body>
+</html>
