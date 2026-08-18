@@ -1,0 +1,48 @@
+<script>
+    const correctCode = "4040";
+    let enteredCode = "";
+
+    const display = document.getElementById("display");
+    const status = document.getElementById("status");
+
+    const keys = document.querySelectorAll(".key");
+    const clearButton = document.getElementById("clear");
+    const enterButton = document.getElementById("enter");
+
+    function updateDisplay() {
+        display.textContent =
+            enteredCode.padEnd(4, "_");
+    }
+
+    keys.forEach(function(key) {
+        key.addEventListener("click", function() {
+            if (enteredCode.length < 4) {
+                enteredCode += key.textContent.trim();
+                updateDisplay();
+            }
+        });
+    });
+
+    clearButton.addEventListener("click", function() {
+        enteredCode = "";
+        updateDisplay();
+
+        status.textContent = "🔒 DOOR LOCKED";
+        status.className =
+            "mt-6 text-center rounded-xl border border-yellow-500/50 bg-yellow-500/10 text-yellow-300 p-4";
+    });
+
+    enterButton.addEventListener("click", function() {
+        if (enteredCode === correctCode) {
+            status.textContent = "🔓 ACCESS GRANTED - DOOR UNLOCKED!";
+            status.className =
+                "mt-6 text-center rounded-xl border border-green-500 bg-green-500/10 text-green-400 p-4";
+        } else {
+            status.textContent = "❌ INVALID PASSCODE - ACCESS DENIED";
+            status.className =
+                "mt-6 text-center rounded-xl border border-red-500 bg-red-500/10 text-red-400 p-4";
+        }
+    });
+
+    updateDisplay();
+</script>
